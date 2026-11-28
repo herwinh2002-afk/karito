@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Para Karrol Martínez ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Fondo de estrellas (canvas) y capa de corazones flotantes -->
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div id="fx" aria-hidden="true"></div>
+
+  <!-- 2. PORTADA -->
+  <section id="intro">
+    <div class="moon" aria-hidden="true">🌙</div>
+    <h1>Para Karrol Martínez ❤️</h1>
+    <p>Un pequeño universo de anime creado especialmente para ti. Porque hay historias que nos hacen soñar y personas que hacen que la vida parezca una de ellas.</p>
+    <button id="enter" class="btn">Entrar a nuestro universo ❤️</button>
+  </section>
+
+  <main id="main" hidden>
+    <nav>
+      <a href="#animes">Animes</a><a href="#amor">Escenas</a><a href="#mensajes">Mensajes</a>
+      <a href="#corazon">Corazón</a><a href="#jardin">Jardín</a><a href="#final">Dedicatoria</a>
+    </nav>
+
+    <!-- 3. ANIMES -->
+    <section id="animes">
+      <h2>Nuestro universo de anime</h2>
+      <div id="animeList"></div>
+    </section>
+
+    <!-- 4. ESCENAS DE AMOR -->
+    <section id="amor">
+      <h2>Escenas de amor ❤️</h2>
+      <p class="lead">Toca una escena para verla en pantalla completa.</p>
+      <div id="gallery"></div>
+    </section>
+
+    <!-- 5. MENSAJES -->
+    <section id="mensajes">
+      <h2>Mensajes bonitos para Karrol 🌸</h2>
+      <blockquote id="msg" class="msg">Si tuviera que elegir mi universo favorito, elegiría uno donde pudiera coincidir contigo.</blockquote>
+      <button id="msgBtn" class="btn">Dame otro mensaje ❤️</button>
+    </section>
+
+    <!-- 6. CORAZÓN -->
+    <section id="corazon">
+      <h2>¿Cuánto amor hay aquí?</h2>
+      <p class="lead">Karrol, ¿quieres descubrir cuánto cariño puede caber en una página?</p>
+      <button id="bigHeart" class="bigheart" aria-label="Tocar el corazón">❤️</button>
+      <div class="meter"><span id="bar"></span></div>
+      <p id="pct" class="pct">0%</p>
+      <p id="loveMsg" class="msg small"></p>
+    </section>
+
+    <!-- 7. JARDÍN -->
+    <section id="jardin">
+      <h2>Un jardín para ti 🌷</h2>
+      <div id="garden"></div>
+      <button id="bloom" class="btn">Haz florecer este jardín</button>
+      <p id="gardenMsg" class="msg small" hidden>Así como las flores necesitan luz para crecer, hay personas que iluminan los días sin siquiera intentarlo. Karrol, esta pequeña parte del universo es para ti.</p>
+    </section>
+
+    <!-- 8. DEDICATORIA -->
+    <section id="final">
+      <h2>Para Karrol Martínez ❤️</h2>
+      <div class="letter">
+        <p>Entre mundos llenos de magia, batallas, aventuras y personajes increíbles, quise crear un pequeño espacio que reuniera algunas de las historias que te gustan.</p>
+        <p>Cada anime tiene algo especial: algunos hablan de luchar, otros de proteger, otros de nunca rendirse y otros de encontrar a alguien que haga que todo sea más bonito.</p>
+        <p>Y entre todas esas historias, quería dejarte una pequeña dedicatoria para recordarte que eres una persona especial.</p>
+        <p>Espero que esta pequeña aventura digital te saque una sonrisa. ❤️</p>
+      </div>
+      <button id="restart" class="btn">Volver a vivir esta aventura ✨</button>
+    </section>
+  </main>
+
+  <!-- Pantalla completa para la galería -->
+  <div id="lightbox" hidden><div id="lbCard"></div><button id="lbClose" aria-label="Cerrar">✕</button></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

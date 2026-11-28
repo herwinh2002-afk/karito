@@ -1,0 +1,114 @@
+/* ===== Paleta: noche, violeta, rosa, pétalo, luz ===== */
+:root{--noche:#0b0820;--violeta:#2a1250;--rosa:#ff7eb6;--petalo:#ffd1e3;--luz:#f6e9ff}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at top,var(--violeta),var(--noche) 70%) fixed;color:var(--luz);
+  font:400 1.05rem/1.7 Nunito,system-ui,sans-serif;overflow-x:hidden}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.1;text-align:center}
+h1{font-size:clamp(2.6rem,9vw,5.5rem);text-shadow:0 0 30px var(--rosa)}
+h2{font-size:clamp(2rem,6vw,3.2rem);margin-bottom:1rem;color:var(--petalo)}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+section,nav{position:relative;z-index:1}
+section{padding:5rem 1.2rem;max-width:1100px;margin:auto;text-align:center}
+.lead{max-width:60ch;margin:0 auto 1.5rem}
+
+/* Portada */
+#intro{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4rem;max-width:760px;transition:opacity .9s,transform .9s}
+#intro.out{opacity:0;transform:scale(1.15);pointer-events:none}
+.moon{font-size:5rem;animation:float 5s ease-in-out infinite;filter:drop-shadow(0 0 25px var(--rosa))}
+.btn{font:600 1.05rem Nunito,sans-serif;color:#fff;border:0;border-radius:99px;padding:.9rem 2rem;cursor:pointer;
+  background:linear-gradient(135deg,#ff5fa2,#9b5cff);box-shadow:0 0 22px #ff5fa288;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 0 34px #ff5fa2}
+:focus-visible{outline:3px solid var(--petalo);outline-offset:3px}
+
+/* Navegación */
+nav{position:sticky;top:0;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;padding:.7rem;background:#0b0820cc;backdrop-filter:blur(8px)}
+nav a{color:var(--petalo);text-decoration:none;font-size:.95rem}
+nav a:hover{color:#fff}
+
+/* Tarjetas de anime: cada una define --a y --b (su identidad) */
+#animeList{display:grid;gap:2rem}
+.card{--a:#fff;--b:#000;text-align:left;border-radius:22px;padding:1.6rem;overflow:hidden;position:relative;
+  background:linear-gradient(150deg,var(--a),var(--b));border:1px solid #ffffff33;
+  display:grid;grid-template-columns:200px 1fr;gap:1.6rem;opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
+.card.show{opacity:1;transform:none}
+.stage{aspect-ratio:3/4;border-radius:16px;display:grid;place-items:center;font-size:4.5rem;position:relative;overflow:hidden;
+  background:radial-gradient(circle at 50% 30%,#ffffff40,#00000055)}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage .em{animation:float 4s ease-in-out infinite}
+.card h3{font-family:"Cormorant Garamond",serif;font-size:2rem;margin-bottom:.2rem}
+.tag{font-size:.9rem;opacity:.85;margin-bottom:.6rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.7rem 0}
+.chips span{background:#ffffff26;border-radius:99px;padding:.15rem .8rem;font-size:.9rem}
+.card q{display:block;font-style:italic;margin-top:.8rem;color:#fff;font-family:"Cormorant Garamond",serif;font-size:1.25rem}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;background:var(--fx);opacity:.5;animation:drift 12s linear infinite}
+/* Efectos propios de cada universo */
+.fx-titan{--fx:radial-gradient(circle at 80% 20%,#ffffff22,transparent 40%)}
+.fx-demon{--fx:repeating-linear-gradient(120deg,transparent 0 24px,#ffffff10 24px 26px)}
+.fx-solo{--fx:radial-gradient(circle at 20% 80%,#b46bff66,transparent 45%)}
+.fx-clover{--fx:radial-gradient(circle at 70% 70%,#7dffb255,transparent 40%)}
+.fx-sins{--fx:radial-gradient(circle at 30% 30%,#ffd86b55,transparent 40%)}
+.fx-flor{--fx:radial-gradient(circle at 50% 100%,#ffd1e388,transparent 55%)}
+.fx-jjk{--fx:radial-gradient(circle at 60% 40%,#6bd3ff55,transparent 40%)}
+@keyframes drift{50%{transform:translateX(18px)}}
+
+/* Galería */
+#gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem}
+.scene{border-radius:18px;overflow:hidden;cursor:pointer;background:#ffffff12;border:1px solid #ffffff26}
+.scene .pic{aspect-ratio:4/3;display:grid;place-items:center;font-size:3.6rem;overflow:hidden;transition:transform .5s;position:relative}
+.scene .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scene:hover .pic{transform:scale(1.12)}
+.scene figcaption{padding:.9rem;font-size:.95rem;position:relative;background:#0b0820}
+.scene b{display:block;color:var(--petalo)}
+.scene-links{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}
+.scene-links a{display:inline-block;border:1px solid #ffd1e366;border-radius:99px;padding:.3rem .7rem;color:#ffd1e3;text-decoration:none;font-size:.82rem;transition:background .2s,color .2s}
+.scene-links a:hover{background:#ffd1e3;color:#24103d}
+#lightbox{position:fixed;inset:0;z-index:100;background:#000d;display:grid;place-items:center;padding:1rem}
+#lightbox[hidden]{display:none}
+#lbCard{width:min(560px,100%);border-radius:20px;overflow:hidden;background:var(--noche);text-align:center;padding-bottom:1.2rem}
+#lbCard .pic{aspect-ratio:4/3;display:grid;place-items:center;font-size:7rem;position:relative}
+#lbCard .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#lbCard p{padding:1rem 1.4rem 0;font-family:"Cormorant Garamond",serif;font-size:1.4rem}
+#lbClose{position:absolute;top:1rem;right:1rem;font-size:1.5rem;background:none;border:0;color:#fff;cursor:pointer}
+
+/* Mensajes */
+.msg{font-family:"Cormorant Garamond",serif;font-size:clamp(1.4rem,4vw,2rem);font-style:italic;max-width:30ch;margin:1.5rem auto;color:#fff;transition:opacity .4s}
+.msg.small{font-size:1.3rem;max-width:44ch;min-height:2rem}
+.msg.fade{opacity:0}
+
+/* Corazón */
+.bigheart{font-size:min(38vw,11rem);background:none;border:0;cursor:pointer;filter:drop-shadow(0 0 30px var(--rosa));animation:beat 2.2s infinite}
+.bigheart.pop{animation:beat .35s 4}
+@keyframes beat{50%{transform:scale(1.18)}}
+.meter{height:12px;max-width:380px;margin:1rem auto;background:#ffffff22;border-radius:9px;overflow:hidden}
+.meter span{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff5fa2,#ffd1e3)}
+.pct{font-size:1.6rem;font-weight:600}
+
+/* Jardín */
+#garden{height:280px;position:relative;margin-bottom:1.5rem;border:1px solid #ffd1e344;border-radius:24px;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 100%,#75b85b 0 7%,transparent 43%),linear-gradient(#ffb8dc22,#ff7eb644 72%,#397c47 100%);box-shadow:inset 0 -24px 40px #153a2866,0 12px 35px #ff7eb622}
+#garden::before{content:"";position:absolute;width:76px;height:76px;right:10%;top:28px;border-radius:50%;background:#ffe9a8;filter:blur(1px);box-shadow:0 0 38px 14px #ffe9a866}
+#garden::after{content:"✦　✧　·　✦　·　✧　✦";position:absolute;inset:35px 0 auto;color:#fff4d6;font-size:1.1rem;letter-spacing:1rem;opacity:.8;pointer-events:none}
+.flower{position:absolute;bottom:8px;z-index:1;display:block;transform-origin:bottom;transform:scaleY(0);animation:sway 3s ease-in-out infinite alternate,grow 1.6s both;filter:drop-shadow(0 2px 3px #38204d88)}
+.bloom-head{position:absolute;top:0;left:50%;z-index:1;line-height:1;transform:translateX(-50%)}
+.stem{position:absolute;top:calc(var(--head) * .58);bottom:0;left:50%;width:4px;border-radius:9px;background:linear-gradient(#69cd78,#237445);transform:translateX(-50%)}
+.stem::before,.stem::after{content:"";position:absolute;width:12px;height:7px;border-radius:100% 0 100% 0;background:#63b96c}
+.stem::before{top:45%;right:2px;transform:rotate(25deg)}
+.stem::after{top:70%;left:2px;transform:rotate(65deg) scaleX(-1)}
+@keyframes sway{to{margin-left:4px}}
+@keyframes grow{to{transform:scaleY(1)}}
+
+/* Dedicatoria */
+.letter{max-width:56ch;margin:0 auto 2rem;text-align:left;background:#ffffff10;border:1px solid #ffffff2a;border-radius:20px;padding:1.6rem 1.8rem}
+.letter p+p{margin-top:1rem}
+
+/* Partículas (corazones y pétalos creados por JS) */
+.p{position:absolute;animation:rise var(--d,4s) ease-out forwards;will-change:transform,opacity}
+.fall{animation-name:fall}
+@keyframes rise{to{transform:translate(var(--x,0),-220px) scale(.4);opacity:0}}
+@keyframes fall{to{transform:translate(var(--x,60px),110vh) rotate(360deg)}}
+@keyframes float{50%{transform:translateY(-12px)}}
+
+@media(max-width:700px){.card{grid-template-columns:1fr}.stage{aspect-ratio:16/9}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}
